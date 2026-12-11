@@ -277,7 +277,7 @@ struct ContentView: View {
     private var breakdownBrowserEditSheet: some View {
         Group {
             if breakdownBrowserScenes.indices.contains(breakdownBrowserIndex) {
-                SceneEditSheet(
+                BreakdownSheetView(
                     scene: $breakdownBrowserScenes[breakdownBrowserIndex],
                     isPresented: isPresentedBreakdownBrowser,
                     onSave: { markDirty(); writeBackCurrentBreakdownScene() },
@@ -286,9 +286,7 @@ struct ContentView: View {
                     canGoNext: breakdownBrowserIndex < breakdownBrowserScenes.count - 1,
                     onPrevious: goToPreviousBreakdownScene,
                     onNext: goToNextBreakdownScene,
-                    positionLabel: "Scene \(breakdownBrowserIndex + 1) of \(breakdownBrowserScenes.count) — script order",
-                    breakdownExpandedByDefault: true,
-                    closeAfterDelete: false
+                    positionLabel: "Scene \(breakdownBrowserIndex + 1) of \(breakdownBrowserScenes.count) — script order"
                 )
             } else {
                 VStack(spacing: 20) {
@@ -543,7 +541,8 @@ struct ContentView: View {
         let conflicts = ConflictScanner.scan(shootDays: shootDays, productionInfo: productionInfo)
         conflictDates = ConflictScanner.conflictDates(conflicts)
         conflictSceneIDs = ConflictScanner.conflictSceneIDs(conflicts)
-        duplicateSceneNumberIDs = ConflictScanner.duplicateSceneNumberIDs(allScenes: allScenes, shootDays: shootDays)
+        // Duplicate scene numbers are intentional (a scene can span several days), so they are no longer flagged.
+        duplicateSceneNumberIDs = []
     }
 
     // MARK: - Schedule Lock

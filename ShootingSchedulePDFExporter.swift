@@ -354,7 +354,7 @@ struct ShootingSchedulePDFExporter {
         let rect = CGRect(x: margin, y: rowY, width: width, height: rowH)
 
         // Background color matching strip color
-        let bgColor = NSColor(scene.stripColor)
+        let bgColor = PDFColorMode.fill(NSColor(scene.stripColor))
         context.setFillColor(bgColor.cgColor)
         context.fill(rect)
 
@@ -420,29 +420,32 @@ struct ShootingSchedulePDFExporter {
         let isCrewCall = scene.title.lowercased().contains("llegada") || scene.title.lowercased().contains("crew call")
         let isSetCall = scene.title.lowercased().contains("inicio") || scene.title.lowercased().contains("set call")
 
-        let bannerBgColor: NSColor
-        let accentColor: NSColor
-        let textColor: NSColor
+        let rawBg: NSColor
+        let rawAccent: NSColor
+        let rawText: NSColor
 
         if isMeal {
-            bannerBgColor = NSColor(Color(hex: "FEF3C7"))
-            accentColor = NSColor(Color(hex: "D97706"))
-            textColor = NSColor(Color(hex: "B45309"))
+            rawBg = NSColor(Color(hex: "FEF3C7"))
+            rawAccent = NSColor(Color(hex: "D97706"))
+            rawText = NSColor(Color(hex: "B45309"))
         } else if isCrewCall {
-            bannerBgColor = NSColor(Color(hex: "EFF6FF"))
-            accentColor = NSColor(Color(hex: "3B82F6"))
-            textColor = NSColor(Color(hex: "1D4ED8"))
+            rawBg = NSColor(Color(hex: "EFF6FF"))
+            rawAccent = NSColor(Color(hex: "3B82F6"))
+            rawText = NSColor(Color(hex: "1D4ED8"))
         } else if isSetCall {
-            bannerBgColor = NSColor(Color(hex: "ECFDF5"))
-            accentColor = NSColor(Color(hex: "10B981"))
-            textColor = NSColor(Color(hex: "047857"))
+            rawBg = NSColor(Color(hex: "ECFDF5"))
+            rawAccent = NSColor(Color(hex: "10B981"))
+            rawText = NSColor(Color(hex: "047857"))
         } else {
-            bannerBgColor = NSColor(Color(hex: "E5E7EB"))
-            accentColor = NSColor(Color(hex: "4B5563"))
-            textColor = NSColor(Color(hex: "374151"))
+            rawBg = NSColor(Color(hex: "E5E7EB"))
+            rawAccent = NSColor(Color(hex: "4B5563"))
+            rawText = NSColor(Color(hex: "374151"))
         }
 
         // Tinted background
+        let bannerBgColor = PDFColorMode.fill(rawBg)
+        let accentColor = PDFColorMode.ink(rawAccent)
+        let textColor = PDFColorMode.ink(rawText)
         context.setFillColor(bannerBgColor.cgColor)
         context.fill(rect)
 

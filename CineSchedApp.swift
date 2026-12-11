@@ -12,6 +12,7 @@ struct CineSchedApp: App {
     @StateObject private var recentFiles = RecentFilesStore()
     @AppStorage("CineSchedDarkMode") private var isDarkMode: Bool = false
     @AppStorage("CineSchedIncludeHoldInDOOD") private var includeHoldInDOOD: Bool = true
+    @AppStorage(PDFColorMode.key) private var pdfBlackAndWhite: Bool = false
     @AppStorage("CineSchedShowCastRow") private var showCastOnCards: Bool = false
     @AppStorage("CineSchedShowEstTimeOnCards") private var showEstTimeOnCards: Bool = false
     @AppStorage("cinesched_app_language") private var appLanguage: AppLanguage = .english
@@ -108,6 +109,14 @@ struct CineSchedApp: App {
                     NotificationCenter.default.post(name: .csExportBreakdowns, object: nil)
                 }
                 .keyboardShortcut("e", modifiers: [.command, .option])
+
+                Divider()
+
+                Picker("PDF Exports", selection: $pdfBlackAndWhite) {
+                    Text("Color").tag(false)
+                    Text("Black & White").tag(true)
+                }
+                .pickerStyle(.inline)
             }
 
             // A home for the one action that doesn't fit File/Edit/View

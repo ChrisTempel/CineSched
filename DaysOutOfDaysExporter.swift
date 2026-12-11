@@ -295,8 +295,9 @@ struct DaysOutOfDaysExporter {
     // MARK: - Drawing helpers
 
     private static func drawCell(_ text: String, rect: CGRect, font: NSFont, align: NSTextAlignment, textColor: NSColor, fill: NSColor?) {
+        let textColor = PDFColorMode.isBlackAndWhite && (fill?.alphaComponent ?? 0) > 0.9 && textColor == .white ? textColor : PDFColorMode.ink(textColor)
         if let fill = fill {
-            fill.setFill()
+            PDFColorMode.gray(fill).setFill()
             NSBezierPath(rect: rect).fill()
         }
         guard !text.isEmpty else { return }

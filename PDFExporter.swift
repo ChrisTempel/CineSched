@@ -233,15 +233,20 @@ class PDFExporter {
             )
 
             let boxPath = NSBezierPath(roundedRect: boxRect, xRadius: 2, yRadius: 2)
-            (scene.dayNightType == .night
-                ? NSColor(white: 0.9, alpha: 1.0)
-                : NSColor.white).setFill()
+            let useColor = !PDFColorMode.isBlackAndWhite
+            (useColor
+                ? NSColor(scene.stripColor)
+                : (scene.dayNightType == .night
+                    ? NSColor(white: 0.9, alpha: 1.0)
+                    : NSColor.white)).setFill()
             boxPath.fill()
             NSColor.lightGray.setStroke()
             boxPath.lineWidth = 0.5
             boxPath.stroke()
 
-            let attrStr    = NSAttributedString(string: scene.displayTitle, attributes: sceneAttr)
+            var titleAttr = sceneAttr
+            if useColor { titleAttr[.foregroundColor] = NSColor(scene.stripTextColor) }
+            let attrStr    = NSAttributedString(string: scene.displayTitle, attributes: titleAttr)
             let textHeight = attrStr.size().height
             let textRect   = CGRect(
                 x: content.minX + 3,

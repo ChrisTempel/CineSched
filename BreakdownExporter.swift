@@ -282,7 +282,7 @@ struct BreakdownExporter {
 
             let labelAttr = NSAttributedString(string: label, attributes: [
                 .font: NSFont.boldSystemFont(ofSize: labelSize),
-                .foregroundColor: labelColor,
+                .foregroundColor: PDFColorMode.ink(labelColor),
                 .paragraphStyle: labelStyle
             ])
             

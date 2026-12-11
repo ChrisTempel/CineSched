@@ -162,12 +162,12 @@ class StripboardPDFExporter {
 
     private static func drawSceneStrip(y: CGFloat, scene: Scene) -> CGFloat {
         let rect = CGRect(x: margin, y: y - stripHeight, width: contentWidth, height: stripHeight)
-        NSColor(scene.stripColor).setFill()
+        PDFColorMode.fill(NSColor(scene.stripColor)).setFill()
         NSBezierPath(rect: rect).fill()
         NSColor.black.withAlphaComponent(0.25).setStroke()
         let border = NSBezierPath(rect: rect); border.lineWidth = 0.5; border.stroke()
 
-        let textColor = NSColor(scene.stripTextColor)
+        let textColor = PDFColorMode.isBlackAndWhite ? NSColor.black : NSColor(scene.stripTextColor)
         var x = rect.minX + 6
 
         if !scene.sceneNumber.isEmpty {
